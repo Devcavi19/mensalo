@@ -65,22 +65,31 @@ export async function saveProfile(formData: FormData) {
 
   const admin = supabaseAdmin();
 
-  // Optional QR upload
-  let gcash_qr_url: string | null = str("existing_qr_url");
-  const file = formData.get("gcash_qr") as File | null;
-  if (file && file.size > 0) {
+  // Upload an optional image file to the public "assets" bucket, returning
+  // its public URL. Falls back to the existing URL when no new file is sent.
+  const uploadImage = async (
+    key: string,
+    prefix: string,
+    existingUrl: string | null,
+  ): Promise<string | null> => {
+    const file = formData.get(key) as File | null;
+    if (!file || file.size === 0) return existingUrl;
+
     const ext = file.name.split(".").pop() || "png";
-    const path = `gcash-qr-${Date.now()}.${ext}`;
+    const path = `${prefix}-${Date.now()}.${ext}`;
     const buffer = Buffer.from(await file.arrayBuffer());
     const { error: uploadError } = await admin.storage
       .from("assets")
       .upload(path, buffer, { contentType: file.type, upsert: true });
     if (uploadError) {
-      console.error("QR upload error:", uploadError.message);
+      console.error(`${prefix} upload error:`, uploadError.message);
       redirect("/dashboard?error=upload");
     }
-    gcash_qr_url = admin.storage.from("assets").getPublicUrl(path).data.publicUrl;
-  }
+    return admin.storage.from("assets").getPublicUrl(path).data.publicUrl;
+  };
+
+  const photo_url = await uploadImage("photo", "photo", str("existing_photo_url"));
+  const gcash_qr_url = await uploadImage("gcash_qr", "gcash-qr", str("existing_qr_url"));
 
   const { error } = await admin.from("graduate_profile").upsert({
     id: PROFILE_ID,
@@ -89,6 +98,7 @@ export async function saveProfile(formData: FormData) {
     school: str("school"),
     graduation_year: str("graduation_year"),
     quote: str("quote"),
+    photo_url,
     gcash_name: str("gcash_name"),
     gcash_number: str("gcash_number"),
     gcash_qr_url,

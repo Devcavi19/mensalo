@@ -1,6 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
+"use client";
+
+import { useState } from "react";
+import { useFormStatus } from "react-dom";
 import { saveProfile } from "@/app/actions";
 import { GraduateProfile } from "@/lib/types";
+import PhotoField from "@/components/dashboard/PhotoField";
 
 function Field({
   label,
@@ -31,11 +36,29 @@ function Field({
   );
 }
 
+function SubmitButton({ optimizing }: { optimizing: boolean }) {
+  const { pending } = useFormStatus();
+  return (
+    <button
+      type="submit"
+      className="btn-gold mt-8 w-full"
+      disabled={pending || optimizing}
+    >
+      {pending ? "Saving…" : optimizing ? "Optimizing photo…" : "Save card"}
+    </button>
+  );
+}
+
 export default function ProfileForm({
   profile,
 }: {
   profile: GraduateProfile | null;
 }) {
+  // PhotoField compresses the selected photo in the browser and swaps the small
+  // version into its file input, so the normal server action uploads that. We
+  // just block Save while that is in flight so the raw file can't be submitted.
+  const [optimizing, setOptimizing] = useState(false);
+
   return (
     <form action={saveProfile} className="gold-border rounded-3xl p-6 sm:p-8">
       <h2 className="mb-6 font-serif text-2xl text-cream-50">Your card</h2>
@@ -59,6 +82,11 @@ export default function ProfileForm({
           className="field resize-none"
         />
       </label>
+
+      <PhotoField
+        currentUrl={profile?.photo_url ?? null}
+        onOptimizingChange={setOptimizing}
+      />
 
       <h2 className="mb-4 mt-8 font-serif text-2xl text-cream-50">GCash gift details</h2>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -91,9 +119,7 @@ export default function ProfileForm({
         <input type="hidden" name="existing_qr_url" value={profile?.gcash_qr_url ?? ""} />
       </div>
 
-      <button type="submit" className="btn-gold mt-8 w-full">
-        Save card
-      </button>
+      <SubmitButton optimizing={optimizing} />
     </form>
   );
 }

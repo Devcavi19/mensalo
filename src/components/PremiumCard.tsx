@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import { GraduateProfile } from "@/lib/types";
 
 export default function PremiumCard({
@@ -10,6 +11,7 @@ export default function PremiumCard({
   const school = profile?.school;
   const year = profile?.graduation_year;
   const quote = profile?.quote;
+  const photo = profile?.photo_url;
 
   return (
     <div className="gold-border gold-glow rounded-3xl p-[1.5px]">
@@ -21,6 +23,14 @@ export default function PremiumCard({
         </div>
 
         <div className="relative flex flex-col items-center text-center">
+          {photo && (
+            <img
+              src={photo}
+              alt={`${name} on graduation day`}
+              className="mb-6 max-h-32 w-auto max-w-[55%] rounded-2xl border border-[rgba(212,175,55,0.35)] object-contain shadow-lg sm:max-h-40"
+            />
+          )}
+
           <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[rgba(212,175,55,0.35)] px-4 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.25em] text-gold-400">
             🎓 Graduate
           </span>

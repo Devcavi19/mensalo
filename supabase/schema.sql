@@ -11,6 +11,7 @@ create table if not exists public.graduate_profile (
   school text,
   graduation_year text,
   quote text,
+  photo_url text,
   gcash_name text,
   gcash_number text,
   gcash_qr_url text,
@@ -21,6 +22,10 @@ create table if not exists public.graduate_profile (
 insert into public.graduate_profile (id)
 values (1)
 on conflict (id) do nothing;
+
+-- For databases created before photo_url existed, add it in place.
+alter table public.graduate_profile
+  add column if not exists photo_url text;
 
 -- 2. Messages ------------------------------------------------
 create table if not exists public.messages (

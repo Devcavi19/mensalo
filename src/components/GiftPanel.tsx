@@ -4,8 +4,10 @@ import CopyField from "./CopyField";
 
 export default function GiftPanel({
   profile,
+  firstName = "the graduate",
 }: {
   profile: GraduateProfile | null;
+  firstName?: string;
 }) {
   const hasGcash = profile?.gcash_number || profile?.gcash_qr_url;
 
@@ -13,7 +15,11 @@ export default function GiftPanel({
     return (
       <div className="gold-border rounded-3xl p-8 text-center">
         <p className="text-cream-100">
-          The graduate hasn&apos;t set up gift details yet. 🎓
+          You&apos;re all set — your message is on its way. 🎓
+        </p>
+        <p className="mt-2 text-sm text-[color:var(--color-muted)]">
+          {firstName} hasn&apos;t added gift details, and that&apos;s completely
+          okay.
         </p>
       </div>
     );
@@ -26,17 +32,19 @@ export default function GiftPanel({
       </span>
 
       {profile?.gcash_qr_url && (
-        <div className="mx-auto mb-6 w-fit rounded-2xl bg-white p-3 shadow-lg">
+        <div className="mx-auto mb-4 w-fit rounded-2xl bg-white p-3 shadow-lg">
           <img
             src={profile.gcash_qr_url}
-            alt="GCash QR code"
+            alt={`GCash QR code to send a gift to ${firstName}`}
             className="mx-auto h-56 w-56 object-contain"
           />
         </div>
       )}
 
       <p className="mb-5 text-sm text-[color:var(--color-muted)]">
-        Scan the QR in your GCash app, or send to the details below.
+        {profile?.gcash_qr_url
+          ? "Open your GCash app, tap Scan QR, and point it at the code above — or use the details below."
+          : "Open your GCash app, choose Send Money, and use the details below."}
       </p>
 
       <div className="flex flex-col gap-3 text-left">

@@ -70,9 +70,6 @@ export default function MessageForm({ error }: { error?: string }) {
       )}
 
       <SubmitButton />
-      <p className="text-center text-xs text-[color:var(--color-muted)]">
-        Messages are anonymous unless you choose to sign your name.
-      </p>
     </form>
   );
 }

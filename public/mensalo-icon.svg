@@ -1,0 +1,37 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2E2358"/>
+      <stop offset="0.55" stop-color="#241B4A"/>
+      <stop offset="1" stop-color="#160D33"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2DA9E"/>
+      <stop offset="1" stop-color="#E0A93E"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+
+  <!-- speech bubble (message) -->
+  <rect x="116" y="182" width="280" height="176" rx="46" fill="#F7F0E1"/>
+  <path d="M190 350 L246 350 L184 406 Z" fill="#F7F0E1"/>
+
+  <!-- typing dots -->
+  <circle cx="200" cy="270" r="16" fill="#241B4A"/>
+  <circle cx="256" cy="270" r="16" fill="#241B4A"/>
+  <circle cx="312" cy="270" r="16" fill="#241B4A"/>
+
+  <!-- gift bow -->
+  <g>
+    <!-- ribbon tails draping onto the bubble -->
+    <path d="M251 178 C248 200 245 214 240 230 L247 224 L253 233 L258 180 Z" fill="url(#gold)"/>
+    <path d="M261 178 C264 200 267 214 272 230 L265 224 L259 233 L254 180 Z" fill="url(#gold)"/>
+    <!-- left loop -->
+    <path d="M256 172 C210 138 187 157 193 174 C187 191 212 201 256 176 Z" fill="url(#gold)"/>
+    <!-- right loop -->
+    <path d="M256 172 C302 138 325 157 319 174 C325 191 300 201 256 176 Z" fill="url(#gold)"/>
+    <!-- knot -->
+    <rect x="244" y="163" width="24" height="23" rx="7.5" fill="#E0A93E"/>
+  </g>
+</svg>

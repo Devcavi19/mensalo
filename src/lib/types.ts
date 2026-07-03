@@ -5,6 +5,7 @@ export type GraduateProfile = {
   school: string | null;
   graduation_year: string | null;
   quote: string | null;
+  photo_url: string | null;
   gcash_name: string | null;
   gcash_number: string | null;
   gcash_qr_url: string | null;
