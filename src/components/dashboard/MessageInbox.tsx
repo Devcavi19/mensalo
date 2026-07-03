@@ -41,14 +41,16 @@ export default function MessageInbox({ messages }: { messages: Message[] }) {
               }`}
             >
               <div className="mb-1.5 flex items-center justify-between gap-3">
-                <span className="font-medium text-gold-400">
+                <span className="min-w-0 truncate font-medium text-gold-400">
                   {m.sender_name || "Anonymous"}
                 </span>
                 <span className="shrink-0 text-xs text-[color:var(--color-muted)]">
                   {formatDate(m.created_at)}
                 </span>
               </div>
-              <p className="whitespace-pre-wrap text-cream-100">{m.body}</p>
+              <p className="whitespace-pre-wrap break-words text-cream-100">
+                {m.body}
+              </p>
               <form action={toggleRead} className="mt-2 text-right">
                 <input type="hidden" name="id" value={m.id} />
                 <input type="hidden" name="is_read" value={String(!m.is_read)} />

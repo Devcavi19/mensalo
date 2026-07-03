@@ -35,7 +35,7 @@ export default function PremiumCard({
             🎓 Graduate
           </span>
 
-          <h1 className="font-serif text-4xl leading-tight sm:text-5xl">
+          <h1 className="break-words font-serif text-4xl leading-tight sm:text-5xl">
             <span className="text-gold-gradient">{name}</span>
           </h1>
 
